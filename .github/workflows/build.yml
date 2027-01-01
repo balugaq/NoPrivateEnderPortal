@@ -34,6 +34,10 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: ${{ runner.os }}-gradle
 
+      # wrapper 执行位在 Windows 提交时常丢，runner 上 ./gradlew 会 Permission denied (126)
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
       - name: Build with Gradle
         run: ./gradlew clean build
 
